@@ -1,0 +1,21 @@
+name: daily-screener
+on:
+  schedule:
+    - cron: "30 14 * * 1-5"
+  workflow_dispatch:
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - run: python screener.py
+        env:
+          TG_TOKEN: ${{ 8872871509:AAH40ax1cN4KCWvFhoz8gePfzVmEv0OzrFE }}
+          TG_CHAT_ID: ${{ 634726391 }}
+          EMAIL_USER: ${{ secrets.EMAIL_USER }}
+          EMAIL_APP_PASSWORD: ${{ secrets.EMAIL_APP_PASSWORD }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
