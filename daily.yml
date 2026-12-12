@@ -13,8 +13,8 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python screener.py
         env:
-          TG_TOKEN: ${{ 8872871509:AAH40ax1cN4KCWvFhoz8gePfzVmEv0OzrFE }}
-          TG_CHAT_ID: ${{ 634726391 }}
+          TG_TOKEN: ${{  }}
+          TG_CHAT_ID: ${{  }}
           EMAIL_USER: ${{ secrets.EMAIL_USER }}
           EMAIL_APP_PASSWORD: ${{ secrets.EMAIL_APP_PASSWORD }}
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
